@@ -2,7 +2,7 @@ import { Router } from "express";
 import { Auth as Controllers } from "../controllers/credentials.controllers";
 import { CredentialsUseCases as UseCase } from "../../app/credentials.usecases";
 import { CredentialsMongo as Repository } from "../repository/credentials.mongo";
-import { schemaValidatorZod } from "../middleware";
+import { VerifyJwtToken, schemaValidatorZod } from "../middleware";
 import { createAuthZod, verifyAuthZod } from "../zod";
 
 const authRouter = Router();
@@ -18,6 +18,7 @@ authRouter.post(
 );
 authRouter.post(
   "/credentials/verify",
+  VerifyJwtToken,
   schemaValidatorZod(verifyAuthZod),
   verifyCredentials
 );

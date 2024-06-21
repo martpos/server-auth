@@ -66,6 +66,10 @@ const AuthenticationCredentialsSchema =
           required: true,
         },
       },
+      current_token: {
+        type: String,
+        required: true,
+      },
       session_attempts: {
         type: Number,
         default: 0,

@@ -1,6 +1,6 @@
 import { mid } from "@mart-dev/id";
 import { v4 as uuid } from "uuid";
-import { generateCode } from "../../../utils";
+import { CreateAccessToken, generateCode } from "../../../utils";
 import {
   CredentialsEntity,
   CodeType,
@@ -20,6 +20,7 @@ export class CredentialsValue implements CredentialsEntity {
   session_attempts: number;
   blocked: boolean;
   last_login: Date;
+  current_token: string;
 
   constructor({ email, password }: CreateAuthInput) {
     this.uuid = uuid();
@@ -34,5 +35,6 @@ export class CredentialsValue implements CredentialsEntity {
     this.verification_code = new generateCode("30-days");
     this.password_reset_code = new generateCode("24-hours");
     this.unlock_code = new generateCode("24-hours");
+    this.current_token = "";
   }
 }

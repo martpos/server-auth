@@ -8,7 +8,7 @@ import {
 export interface CredentialsRepository {
   createCredentials(
     data: CreateAuthInput
-  ): Promise<ResponseCredentials<CredentialsEntity | null>>;
+  ): Promise<ResponseCredentials<string | null>>;
   verifyCredentials(
     mid: string,
     code: number
@@ -19,7 +19,7 @@ export interface CredentialsRepository {
     type: "verification_code" | "password_reset_code" | "unlock_code"
   ): Promise<any>;
   changePassword(mid: string, password: string): Promise<any>;
-  logIn(mid: string, data: LogInAuthInput): Promise<any>;
+  logIn(data: LogInAuthInput): Promise<ResponseCredentials<string | null>>;
   signOff(mid: string): Promise<any>;
   unlockAuth(mid: string, code: number, gmail: string): Promise<any>;
 }

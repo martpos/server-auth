@@ -1,3 +1,4 @@
+import { CreateAccessToken } from "../../../../utils";
 import {
   CredentialsEntity,
   CreateAuthInput,
@@ -6,13 +7,69 @@ import {
   ResponseCredentials,
 } from "../../domain";
 import { CredentialsModel as model } from "../models";
+import bcrypt from "bcrypt";
 
 export class CredentialsMongo implements CredentialsRepository {
+  async logIn(
+    data: LogInAuthInput
+  ): Promise<ResponseCredentials<string | null>> {
+    try {
+      const accountFound = await model.findOne({ email: data.email });
+
+      if (!accountFound) {
+        return {
+          code: 404,
+          message:
+            "The email or password is incorrect. Please check your credentials and try again.",
+          data: null,
+        };
+      }
+
+      const isMatch = await bcrypt.compare(
+        data.password,
+        accountFound.password
+      );
+
+      if (!isMatch) {
+        return {
+          code: 401,
+          message:
+            "The email or password is incorrect. Please check your credentials and try again.",
+        };
+      }
+
+      const token = await CreateAccessToken({
+        id: accountFound.mid,
+        email: accountFound.email,
+        status: accountFound.status as any,
+        last_login: accountFound.last_login,
+        blocked: accountFound.blocked,
+      });
+
+      await accountFound.updateOne({
+        current_token: token,
+        last_login: new Date(),
+      });
+
+      return {
+        code: 200,
+        message: "You have successfully logged in into Mart",
+        data: token,
+      };
+    } catch (error) {
+      return {
+        code: 500,
+        message:
+          "An error occurred while logging into your account. please try again",
+        data: null,
+      };
+    }
+  }
   async createCredentials(
     data: CreateAuthInput
-  ): Promise<ResponseCredentials<CredentialsEntity | null>> {
+  ): Promise<ResponseCredentials<string | null>> {
     try {
-      const authFound = await model.findOne({ gmail: data.email });
+      const authFound = await model.findOne({ email: data.email });
 
       if (authFound) {
         return {
@@ -24,16 +81,17 @@ export class CredentialsMongo implements CredentialsRepository {
       }
 
       const authCreated = await model.create(data);
+
       return {
         code: 201,
         message: "Account Created Successfully",
-        data: authCreated,
-        send_email: true,
+        data: authCreated.current_token,
+        send_email: false,
       };
     } catch (error: any) {
       return {
         code: 500,
-        message: `An error occurred while creating the account: ${error.message}`,
+        message: `An error occurred while creating the account`,
         data: null,
       };
     }
@@ -119,9 +177,7 @@ export class CredentialsMongo implements CredentialsRepository {
   async changePassword(mid: string, password: string): Promise<any> {
     throw new Error("Method not implemented.");
   }
-  async logIn(mid: string, data: LogInAuthInput): Promise<any> {
-    throw new Error("Method not implemented.");
-  }
+
   async signOff(mid: string): Promise<any> {
     throw new Error("Method not implemented.");
   }

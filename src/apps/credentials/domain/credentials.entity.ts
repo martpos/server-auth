@@ -16,12 +16,13 @@ export interface CredentialsEntity {
   session_attempts: number;
   blocked: boolean;
   last_login: Date;
+  current_token: string;
 }
 
-export interface ResponseCredentials<T> {
+export interface ResponseCredentials<T = null> {
   code: number;
   message: string;
-  data: T;
+  data?: T;
   send_email?: boolean;
 }
 

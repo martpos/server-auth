@@ -12,37 +12,28 @@ export class Auth {
       password: body.password,
     });
 
-    return res.status(auth?.code).json({
-      code: auth?.code,
-      message: auth?.message,
-      credentials: auth.data
-        ? {
-            id: auth.data?.mid,
-            email: auth.data?.email,
-            status: auth.data?.status,
-            last_login: auth.data?.last_login,
-            blocked: auth.data?.blocked,
-          }
-        : null,
+    res.cookie("_Secure-mart-auth.session.token", auth.data, {
+      sameSite: "none",
+      secure: true,
+      httpOnly: true,
+    });
+
+    res.setHeader("mart-auth.token", auth.data ?? "");
+
+    return res.status(auth.code).json({
+      code: auth.code,
+      message: auth.message,
     });
   };
 
   public verifyCredentials = async (req: Request, res: Response) => {
-    const { body } = req;
-    const auth = await this.use.verifyAuth(body.mid, body.code);
+    const { body, auth } = req;
 
-    return res.status(auth?.code).json({
-      code: auth?.code,
-      message: auth?.message,
-      credentials: auth.data
-        ? {
-            id: auth.data?.mid,
-            email: auth.data?.email,
-            status: auth.data?.status,
-            last_login: auth.data?.last_login,
-            blocked: auth.data?.blocked,
-          }
-        : null,
+    const account = await this.use.verifyAuth(auth.id, body.code);
+
+    return res.status(account?.code).json({
+      code: account?.code,
+      message: account?.message,
     });
   };
 }

@@ -1,6 +1,7 @@
 import app from "./app";
 import { blue, white, yellow } from "colors";
 import { ConnectionDB } from "./config/database";
+import "../types";
 
 export const PORT = 4203;
 
