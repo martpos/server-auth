@@ -9,6 +9,8 @@ export const VerifyJwtToken = (
 ) => {
   const token = req.header("mart-auth.token");
 
+  console.log(token);
+
   if (!token) {
     return res.status(401).json({
       code: 401,
@@ -16,7 +18,7 @@ export const VerifyJwtToken = (
     });
   }
 
-  jwt.verify(token, "s", (err, data) => {
+  jwt.verify(token, "secret", (err, data) => {
     if (err) {
       return res.status(409).json({
         code: 409,

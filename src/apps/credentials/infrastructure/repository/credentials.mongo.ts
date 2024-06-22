@@ -74,9 +74,9 @@ export class CredentialsMongo implements CredentialsRepository {
       if (authFound) {
         return {
           code: 409,
-          data: null,
           message:
             "Oops... There is already an account with that email address.",
+          data: null,
         };
       }
 
@@ -86,9 +86,9 @@ export class CredentialsMongo implements CredentialsRepository {
         code: 201,
         message: "Account Created Successfully",
         data: authCreated.current_token,
-        send_email: false,
+        send_email: true,
       };
-    } catch (error: any) {
+    } catch (error) {
       return {
         code: 500,
         message: `An error occurred while creating the account`,
