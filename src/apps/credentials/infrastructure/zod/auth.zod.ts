@@ -49,6 +49,5 @@ export const updateAuthZod = z.object({
 });
 
 export const verifyAuthZod = z.object({
-  mid: z.string().min(1, { message: "mid is required" }),
   code: z.number().min(1, { message: "code is required" }),
 });

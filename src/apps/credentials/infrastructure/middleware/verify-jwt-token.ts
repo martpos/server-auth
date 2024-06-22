@@ -18,7 +18,7 @@ export const VerifyJwtToken = (
     });
   }
 
-  jwt.verify(token, "secret", (err, data) => {
+  jwt.verify(token, "secret", { algorithms: ["HS256"] }, (err, data) => {
     if (err) {
       return res.status(409).json({
         code: 409,
