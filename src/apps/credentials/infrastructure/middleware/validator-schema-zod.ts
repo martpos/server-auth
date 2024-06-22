@@ -2,10 +2,31 @@ import { NextFunction, Request, Response } from "express";
 import { AnyZodObject, ZodError } from "zod";
 
 export const schemaValidatorZod =
-  (schema: AnyZodObject) =>
+  (
+    schema: AnyZodObject,
+    config?: {
+      object?: "body" | "query";
+    }
+  ) =>
   (req: Request, res: Response, next: NextFunction) => {
     try {
-      schema.parse(req.body);
+      let object;
+      if (config && config.object) {
+        switch (config.object) {
+          case "body":
+            object = req.body;
+            break;
+          case "query":
+            object = { ...req.query, code: Number(req.query.code) };
+            break;
+          default:
+            object = req.body;
+        }
+      } else {
+        object = req.body;
+      }
+
+      schema.parse(object);
       return next();
     } catch (error) {
       if (error instanceof ZodError) {
