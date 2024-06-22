@@ -27,9 +27,9 @@ export class Auth {
   };
 
   public verifyCredentials = async (req: Request, res: Response) => {
-    const { body, auth } = req;
+    const { query, auth } = req;
 
-    const account = await this.use.verifyAuth(auth.id, body.code);
+    const account = await this.use.verifyAuth(auth.id, Number(query.code));
 
     return res.status(account?.code).json({
       code: account?.code,
