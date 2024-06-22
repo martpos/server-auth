@@ -19,7 +19,7 @@ authRouter.post(
 authRouter.post(
   "/credentials/verify",
   VerifyJwtToken,
-  schemaValidatorZod(verifyAuthZod),
+  schemaValidatorZod(verifyAuthZod, { object: "query" }),
   verifyCredentials
 );
 
