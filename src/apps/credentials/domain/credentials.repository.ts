@@ -13,13 +13,13 @@ export interface CredentialsRepository {
     mid: string,
     code: number
   ): Promise<ResponseCredentials<CredentialsEntity | null>>;
+  logIn(data: LogInAuthInput): Promise<ResponseCredentials<string | null>>;
   restorePassword(mid: string, code: number, password: string): Promise<any>;
   resendVerificationCode(
     mid: string,
     type: "verification_code" | "password_reset_code" | "unlock_code"
   ): Promise<any>;
   changePassword(mid: string, password: string): Promise<any>;
-  logIn(data: LogInAuthInput): Promise<ResponseCredentials<string | null>>;
-  signOff(mid: string): Promise<any>;
+  signOff(mid: string): Promise<ResponseCredentials<CredentialsEntity | null>>;
   unlockAuth(mid: string, code: number, gmail: string): Promise<any>;
 }
