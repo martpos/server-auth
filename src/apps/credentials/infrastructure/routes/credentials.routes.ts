@@ -9,12 +9,18 @@ const authRouter = Router();
 
 const MongoRepository = new Repository();
 const AuhtUseCase = new UseCase(MongoRepository);
-const { createCredentials, verifyCredentials } = new Controllers(AuhtUseCase);
+const { createCredentials, verifyCredentials, logInCredentials } =
+  new Controllers(AuhtUseCase);
 
 authRouter.post(
   "/credentials",
   schemaValidatorZod(createAuthZod),
   createCredentials
+);
+authRouter.post(
+  "/credentials/log-in",
+  schemaValidatorZod(createAuthZod),
+  logInCredentials
 );
 authRouter.get(
   "/credentials/verify",
