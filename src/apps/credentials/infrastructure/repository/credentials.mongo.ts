@@ -6,10 +6,14 @@ import {
   LogInAuthInput,
   ResponseCredentials,
 } from "../../domain";
-import { CredentialsModel as model } from "../models";
 import bcrypt from "bcrypt";
+import { CredentialsModel as model } from "../models";
 
 export class CredentialsMongo implements CredentialsRepository {
+  signOff(mid: string): Promise<ResponseCredentials<CredentialsEntity | null>> {
+    throw new Error("Method not implemented.");
+  }
+
   async logIn(
     data: LogInAuthInput
   ): Promise<ResponseCredentials<string | null>> {
@@ -96,7 +100,6 @@ export class CredentialsMongo implements CredentialsRepository {
       };
     }
   }
-
   async verifyCredentials(
     mid: string,
     code: number
@@ -134,7 +137,8 @@ export class CredentialsMongo implements CredentialsRepository {
       if (accountFound.verification_code.value !== code) {
         return {
           code: 400,
-          message: "Invalid verification code",
+          message:
+            "The verification code is invalid, please check the code in your email address",
           data: null,
         };
       }
@@ -178,9 +182,6 @@ export class CredentialsMongo implements CredentialsRepository {
     throw new Error("Method not implemented.");
   }
 
-  async signOff(mid: string): Promise<any> {
-    throw new Error("Method not implemented.");
-  }
   async unlockAuth(mid: string, code: number, gmail: string): Promise<any> {
     throw new Error("Method not implemented.");
   }
