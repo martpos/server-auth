@@ -1,7 +1,7 @@
 import cors from "cors";
 import express, { json } from "express";
 import morgan from "morgan";
-import { authRouter } from "./apps/credentials/infrastructure/routes/credentials.routes";
+import { authRouter } from "./apps";
 
 const app = express();
 
