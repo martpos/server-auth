@@ -12,17 +12,41 @@ export class Auth {
       password: body.password,
     });
 
-    res.cookie("_Secure-mart-auth.session.token", auth.data, {
-      sameSite: "none",
-      secure: true,
-      httpOnly: true,
-    });
-
-    res.setHeader("mart-auth.token", auth.data ?? "");
+    if (auth.data) {
+      res.cookie("_Secure-mart-auth.session.token", auth.data, {
+        sameSite: "none",
+        secure: true,
+        httpOnly: true,
+      });
+      res.setHeader("mart-auth.token", auth.data);
+    }
 
     return res.status(auth.code).json({
       code: auth.code,
       message: auth.message,
+    });
+  };
+
+  public logInCredentials = async (req: Request, res: Response) => {
+    const { body } = req;
+
+    const session = await this.use.logIn({
+      email: body.email,
+      password: body.password,
+    });
+
+    if (session.data) {
+      res.cookie("_Secure-mart-auth.session.token", session.data, {
+        sameSite: "none",
+        secure: true,
+        httpOnly: true,
+      });
+      res.setHeader("mart-auth.token", session.data);
+    }
+
+    return res.status(session.code).json({
+      code: session.code,
+      message: session.message,
     });
   };
 
