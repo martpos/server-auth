@@ -10,21 +10,44 @@ import bcrypt from "bcrypt";
 import { CredentialsModel as model } from "../models";
 
 export class CredentialsMongo implements CredentialsRepository {
-  signOff(mid: string): Promise<ResponseCredentials<CredentialsEntity | null>> {
-    throw new Error("Method not implemented.");
+  async signOff(
+    mid: string
+  ): Promise<ResponseCredentials<CredentialsEntity | null>> {
+    const accountFound = await model.findOne({ mid });
+
+    if (!accountFound) {
+      return {
+        code: 404,
+        message: "Account not found",
+        data: null,
+      };
+    }
+
+    accountFound.updateOne({
+      current_token: null,
+    });
+
+    return {
+      code: 200,
+      message: "Session closed successfully",
+      data: null,
+    };
   }
 
   async logIn(
     data: LogInAuthInput
   ): Promise<ResponseCredentials<string | null>> {
+    const incorrectCredentialsMessage =
+      "The email or password is incorrect. Please check your credentials and try again.";
+    const successfulLoginMessage = "You have successfully logged in into Mart";
+
     try {
       const accountFound = await model.findOne({ email: data.email });
 
       if (!accountFound) {
         return {
           code: 404,
-          message:
-            "The email or password is incorrect. Please check your credentials and try again.",
+          message: incorrectCredentialsMessage,
           data: null,
         };
       }
@@ -35,10 +58,25 @@ export class CredentialsMongo implements CredentialsRepository {
       );
 
       if (!isMatch) {
+        if (accountFound.session_attempts < 10) {
+          const accountUpdated = await model.findOneAndUpdate(
+            { mid: accountFound.mid },
+            { $inc: { session_attempts: 1 } },
+            { new: true }
+          );
+
+          if (accountUpdated && accountUpdated.session_attempts >= 10) {
+            await model.findOneAndUpdate(
+              { mid: accountFound.mid },
+              { blocked: true }
+            );
+          }
+        }
+
         return {
           code: 401,
-          message:
-            "The email or password is incorrect. Please check your credentials and try again.",
+          message: incorrectCredentialsMessage,
+          data: null,
         };
       }
 
@@ -46,29 +84,37 @@ export class CredentialsMongo implements CredentialsRepository {
         id: accountFound.mid,
         email: accountFound.email,
         status: accountFound.status as any,
-        last_login: accountFound.last_login,
         blocked: accountFound.blocked,
       });
 
-      await accountFound.updateOne({
-        current_token: token,
-        last_login: new Date(),
-      });
+      if (!accountFound.blocked) {
+        await accountFound.updateOne({ session_attempts: 0 }, { new: true });
+      }
+
+      await accountFound.updateOne(
+        {
+          current_token: token,
+          last_login: new Date(),
+        },
+        { new: true }
+      );
 
       return {
         code: 200,
-        message: "You have successfully logged in into Mart",
+        message: successfulLoginMessage,
         data: token,
       };
     } catch (error) {
+      console.error(error);
       return {
         code: 500,
         message:
-          "An error occurred while logging into your account. please try again",
+          "An error occurred while logging into your account. Please try again.",
         data: null,
       };
     }
   }
+
   async createCredentials(
     data: CreateAuthInput
   ): Promise<ResponseCredentials<string | null>> {
