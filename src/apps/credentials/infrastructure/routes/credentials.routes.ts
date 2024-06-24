@@ -17,11 +17,13 @@ authRouter.post(
   schemaValidatorZod(createAuthZod),
   createCredentials
 );
+
 authRouter.post(
   "/credentials/log-in",
   schemaValidatorZod(createAuthZod),
   logInCredentials
 );
+
 authRouter.get(
   "/credentials/verify",
   VerifyJwtToken,
