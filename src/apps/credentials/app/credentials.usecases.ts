@@ -22,7 +22,6 @@ export class CredentialsUseCases {
         id: value.mid,
         email: value.email,
         status: value.status as any,
-        last_login: value.last_login,
         blocked: value.blocked,
       });
 
