@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { JwtPayload } from "../types";
 import jwt from "jsonwebtoken";
+import { CredentialsModel as model } from "../models";
 
 export const VerifyJwtToken = (
   req: Request,
@@ -9,8 +10,6 @@ export const VerifyJwtToken = (
 ) => {
   const token = req.header("mart-auth.token");
 
-  console.log(token);
-
   if (!token) {
     return res.status(401).json({
       code: 401,
@@ -18,7 +17,7 @@ export const VerifyJwtToken = (
     });
   }
 
-  jwt.verify(token, "secret", { algorithms: ["HS256"] }, (err, data) => {
+  jwt.verify(token, "secret", { algorithms: ["HS256"] }, async (err, data) => {
     if (err) {
       return res.status(409).json({
         code: 409,
@@ -28,11 +27,19 @@ export const VerifyJwtToken = (
 
     if (data) {
       const jwtData = data as JwtPayload;
+      const accoundFound = await model.findOne({ mid: jwtData.id });
+
+      if (accoundFound && accoundFound?.current_token !== token) {
+        return res.status(403).json({
+          code: 403,
+          message: "Session has expired",
+        });
+      }
+
       req.auth = {
         id: jwtData.id,
         email: jwtData.email,
         status: jwtData.status,
-        last_login: jwtData.last_login,
         blocked: jwtData.blocked,
       };
 
