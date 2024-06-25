@@ -50,6 +50,21 @@ export class Auth {
     });
   };
 
+  public signOffCredentials = async (req: Request, res: Response) => {
+    const { auth } = req;
+
+    const session = await this.use.signOff(auth.id);
+
+    res.cookie("_Secure-mart-auth.session.token", "", {
+      expires: new Date(0),
+    });
+
+    return res.status(session.code).json({
+      code: session.code,
+      message: session.message,
+    });
+  };
+
   public verifyCredentials = async (req: Request, res: Response) => {
     const { query, auth } = req;
 
