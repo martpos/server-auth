@@ -23,7 +23,7 @@ export class CredentialsMongo implements CredentialsRepository {
       };
     }
 
-    accountFound.updateOne({
+    await accountFound.updateOne({
       current_token: null,
     });
 
@@ -146,6 +146,7 @@ export class CredentialsMongo implements CredentialsRepository {
       };
     }
   }
+
   async verifyCredentials(
     mid: string,
     code: number
