@@ -1,6 +1,6 @@
 export interface JwtPayload {
   id: string;
   email: string;
-  status: "active" | "pending";
+  status: "verified" | "pending";
   blocked: boolean;
 }
