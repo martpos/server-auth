@@ -35,6 +35,13 @@ authRouter.get(
   verifyCredentials
 );
 
+authRouter.get("/credentials/verify-token", VerifyJwtToken, (req, res) => {
+  res.status(200).json({
+    code: 200,
+    message: "Verified token",
+  });
+});
+
 authRouter.get("/credentials/sign-off", VerifyJwtToken, signOffCredentials);
 
 export { authRouter };
