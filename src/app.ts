@@ -7,7 +7,24 @@ const app = express();
 
 app.use(morgan("dev"));
 app.use(json());
-app.use(cors());
+app.use(
+  cors({
+    origin: ["http://localhost:3000"],
+    methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
+    credentials: true,
+    allowedHeaders: [
+      "X-ACCESS_TOKEN",
+      "Access-Control-Allow-Origin",
+      "Authorization",
+      "Origin",
+      "x-requested-with",
+      "Content-Type",
+      "Content-Range",
+      "Content-Disposition",
+      "Content-Description",
+    ],
+  })
+);
 
 app.use("/api", authRouter);
 
