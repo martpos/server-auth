@@ -22,6 +22,7 @@ app.use(
       "Content-Range",
       "Content-Disposition",
       "Content-Description",
+      "mart-auth.token",
     ],
   })
 );
