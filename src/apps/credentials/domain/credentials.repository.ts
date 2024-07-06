@@ -21,5 +21,6 @@ export interface CredentialsRepository {
   ): Promise<any>;
   changePassword(mid: string, password: string): Promise<any>;
   signOff(mid: string): Promise<ResponseCredentials<CredentialsEntity | null>>;
+  generateExangeToken(mid: string, mart_app_id: string): Promise<any>;
   unlockAuth(mid: string, code: number, gmail: string): Promise<any>;
 }
