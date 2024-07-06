@@ -97,8 +97,11 @@ export class CredentialsUseCases {
     const auth = await this.use.unlockAuth(mid, code, gmail);
     return auth;
   };
-  public generateExangeToken = async (mid: string, mart_app_id: string) => {
-    const token = await this.use.generateExangeToken(mid, mart_app_id);
+  public generateExchangeToken = async (
+    mid: string,
+    mart_client_id: string
+  ) => {
+    const token = await this.use.generateExchangeToken(mid, mart_client_id);
     return token;
   };
 }
