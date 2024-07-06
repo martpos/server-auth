@@ -80,6 +80,14 @@ const AuthenticationCredentialsSchema =
         default: false,
         required: true,
       },
+      token_exchange: {
+        value: {
+          type: String,
+        },
+        expire_at: {
+          type: Date,
+        },
+      },
       last_login: {
         type: Date,
         default: null,

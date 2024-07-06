@@ -17,6 +17,10 @@ export interface CredentialsEntity {
   blocked: boolean;
   last_login: Date;
   current_token: string;
+  token_exchange: {
+    value: string;
+    expire_at: Date;
+  };
 }
 
 export interface ResponseCredentials<T = null> {

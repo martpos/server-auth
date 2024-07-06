@@ -21,6 +21,7 @@ export class CredentialsValue implements CredentialsEntity {
   blocked: boolean;
   last_login: Date;
   current_token: string;
+  token_exchange: { value: string; expire_at: Date };
 
   constructor({ email, password }: CreateAuthInput) {
     this.uuid = uuid();
@@ -36,5 +37,13 @@ export class CredentialsValue implements CredentialsEntity {
     this.password_reset_code = new generateCode("24-hours");
     this.unlock_code = new generateCode("24-hours");
     this.current_token = "";
+    this.token_exchange = {
+      expire_at: new Date(Date.now() + 5 * 60 * 1000),
+      value: mid({
+        prefix: "token-exchange",
+        charactersSet: "numbers",
+        length: 32,
+      }),
+    };
   }
 }
