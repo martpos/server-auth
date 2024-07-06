@@ -27,6 +27,32 @@ export class Auth {
     });
   };
 
+  public generateExchangeToken = async (req: Request, res: Response) => {
+    const mart_client_id = req.header("mart_client_id");
+    const account_mid = req.header("account_mid");
+
+    if (!mart_client_id || !account_mid) {
+      return res.status(401).json({
+        code: 401,
+        message: "Parameters required",
+      });
+    }
+
+    const data = await this.use.generateExchangeToken(
+      account_mid,
+      mart_client_id
+    );
+
+    if (data.code === 201 && data.data) {
+      res.setHeader("mart.exchange_token", data.data);
+    }
+
+    return res.status(data.code).json({
+      code: data.code,
+      message: data.message,
+    });
+  };
+
   public logInCredentials = async (req: Request, res: Response) => {
     const { body } = req;
 
