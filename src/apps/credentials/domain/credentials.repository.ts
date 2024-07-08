@@ -25,5 +25,12 @@ export interface CredentialsRepository {
     mid: string,
     mart_client_id: string
   ): Promise<ResponseCredentials<string | null>>;
+  validateExchangeToken(
+    exchange_token: string,
+    mart_client_id: string,
+    mart_secret_key: string,
+    account_mid: string,
+    scope: string
+  ): Promise<ResponseCredentials<string | null>>;
   unlockAuth(mid: string, code: number, gmail: string): Promise<any>;
 }
