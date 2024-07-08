@@ -104,4 +104,20 @@ export class CredentialsUseCases {
     const token = await this.use.generateExchangeToken(mid, mart_client_id);
     return token;
   };
+  public validateExchangeToken = async (
+    exchange_token: string,
+    mart_client_id: string,
+    mart_secret_key: string,
+    account_mid: string,
+    scope: string
+  ) => {
+    const token = await this.use.validateExchangeToken(
+      exchange_token,
+      mart_client_id,
+      mart_secret_key,
+      account_mid,
+      scope
+    );
+    return token;
+  };
 }

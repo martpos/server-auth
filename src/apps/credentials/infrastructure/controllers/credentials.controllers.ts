@@ -60,6 +60,51 @@ export class Auth {
     }
   };
 
+  public validateExchangeToken = async (req: Request, res: Response) => {
+    try {
+      const exchange_token = req.header("exchange_token");
+      const mart_client_id = req.header("mart_client_id");
+      const mart_secret_key = req.header("mart_secret_key");
+      const account_mid = req.header("account_mid");
+      const scope = req.header("scope");
+
+      if (
+        !exchange_token ||
+        !mart_client_id ||
+        !mart_secret_key ||
+        !account_mid ||
+        !scope
+      ) {
+        return {
+          code: 400,
+          message: "Invalid input parameters",
+        };
+      }
+
+      const data = await this.use.validateExchangeToken(
+        exchange_token,
+        mart_client_id,
+        mart_secret_key,
+        account_mid,
+        scope
+      );
+
+      if (data.code === 201 && data.data) {
+        res.setHeader("mart.token.mapp", data.data);
+      }
+
+      return res.status(data.code).json({
+        code: data.code,
+        message: data.message,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        code: 500,
+        message: "Internal server error",
+      });
+    }
+  };
+
   public logInCredentials = async (req: Request, res: Response) => {
     const { body } = req;
 
