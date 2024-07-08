@@ -75,10 +75,10 @@ export class Auth {
         !account_mid ||
         !scope
       ) {
-        return {
+        return res.status(401).json({
           code: 400,
           message: "Invalid input parameters",
-        };
+        });
       }
 
       const data = await this.use.validateExchangeToken(
