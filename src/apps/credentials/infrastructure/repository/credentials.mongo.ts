@@ -23,94 +23,101 @@ export class CredentialsMongo implements CredentialsRepository {
     account_mid: string,
     scope: string
   ): Promise<ResponseCredentials<string | null>> {
-    if (
-      !exchange_token ||
-      !mart_client_id ||
-      !mart_secret_key ||
-      !account_mid ||
-      !scope
-    ) {
+    try {
+      if (
+        !exchange_token ||
+        !mart_client_id ||
+        !mart_secret_key ||
+        !account_mid ||
+        !scope
+      ) {
+        return {
+          code: 400,
+          message: "Invalid input parameters",
+        };
+      }
+
+      const app = mart_apps.find(
+        (app) =>
+          app.mart_client_id === mart_client_id &&
+          app.mart_secret_key === mart_secret_key
+      );
+
+      if (!app) {
+        return {
+          code: 404,
+          message: "App not authorized for Mart",
+        };
+      }
+
+      const account = await model.findOne(
+        {
+          mid: account_mid,
+        },
+        { token_exchange: 1, current_token: 1, mid: 1, email: 1 }
+      );
+
+      if (!account) {
+        return {
+          code: 404,
+          message: "Account not found",
+        };
+      }
+
+      if (account.token_exchange.value !== exchange_token) {
+        return {
+          code: 401,
+          message: "Invalid exchange token",
+        };
+      }
+
+      const currentDate = new Date();
+      const expirationDate = account.token_exchange.expire_at;
+
+      if (currentDate > expirationDate) {
+        return {
+          code: 410,
+          message: "Exchange token has already expired",
+        };
+      }
+
+      const data = await getAccountService(account.current_token);
+
+      if (!data) {
+        return {
+          code: 404,
+          message: "An error occurred while obtaining the information",
+        };
+      }
+
+      const token_jwt = await CreateAccessTokenForMapps(
+        {
+          id: account.mid,
+          email: account.email,
+          imagen: data.image,
+          name: data.name,
+        },
+        app.mart_secret_key
+      );
+
+      if (!token_jwt) {
+        return {
+          code: 404,
+          message: "An error occurred while creating the token",
+        };
+      }
+
       return {
-        code: 400,
-        message: "Invalid input parameters",
+        code: 201,
+        message: "The token has been created",
+        data: token_jwt,
+      };
+    } catch (error) {
+      return {
+        code: 500,
+        message: "Internal Server Error",
       };
     }
-
-    const app = mart_apps.find(
-      (app) =>
-        app.mart_client_id === mart_client_id &&
-        app.mart_secret_key === mart_secret_key
-    );
-
-    if (!app) {
-      return {
-        code: 404,
-        message: "App not authorized for Mart",
-      };
-    }
-
-    const account = await model.findOne(
-      {
-        mid: account_mid,
-      },
-      { token_exchange: 1, current_token: 1, mid: 1, email: 1 }
-    );
-
-    if (!account) {
-      return {
-        code: 404,
-        message: "Account not found",
-      };
-    }
-
-    if (account.token_exchange.value !== exchange_token) {
-      return {
-        code: 401,
-        message: "Invalid exchange token",
-      };
-    }
-
-    const currentDate = new Date();
-    const expirationDate = account.token_exchange.expire_at;
-
-    if (currentDate > expirationDate) {
-      return {
-        code: 410,
-        message: "Exchange token has already expired",
-      };
-    }
-
-    const data = await getAccountService(account.current_token);
-
-    if (!data) {
-      return {
-        code: 404,
-        message: "An error occurred while obtaining the information",
-      };
-    }
-
-    const token_jwt = await CreateAccessTokenForMapps(
-      {
-        id: account.mid,
-        email: account.email,
-        imagen: data.image,
-        name: data.name,
-      },
-      app.mart_secret_key
-    );
-
-    if (!token_jwt) {
-      return {
-        code: 404,
-        message: "An error occurred while creating the token",
-      };
-    }
-
-    return {
-      code: 201,
-      message: "The token has been created",
-      data: token_jwt,
-    };
   }
   async generateExchangeToken(
     mid: string,
