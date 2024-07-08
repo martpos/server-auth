@@ -23,6 +23,9 @@ app.use(
       "Content-Disposition",
       "Content-Description",
       "mart-auth.token",
+      "mart_client_id",
+      "account_mid",
+      "mart.exchange_token",
     ],
   })
 );

@@ -21,5 +21,9 @@ export interface CredentialsRepository {
   ): Promise<any>;
   changePassword(mid: string, password: string): Promise<any>;
   signOff(mid: string): Promise<ResponseCredentials<CredentialsEntity | null>>;
+  generateExchangeToken(
+    mid: string,
+    mart_client_id: string
+  ): Promise<ResponseCredentials<string | null>>;
   unlockAuth(mid: string, code: number, gmail: string): Promise<any>;
 }

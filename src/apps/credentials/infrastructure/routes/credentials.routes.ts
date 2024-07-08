@@ -14,6 +14,7 @@ const {
   verifyCredentials,
   logInCredentials,
   signOffCredentials,
+  generateExchangeToken,
 } = new Controllers(AuhtUseCase);
 
 authRouter.post(
@@ -43,5 +44,9 @@ authRouter.get("/credentials/verify-token", VerifyJwtToken, (req, res) => {
 });
 
 authRouter.get("/credentials/sign-off", VerifyJwtToken, signOffCredentials);
+authRouter.get(
+  "/authorize/internal-app/generate-exchange-token",
+  generateExchangeToken
+);
 
 export { authRouter };

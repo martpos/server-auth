@@ -8,8 +8,67 @@ import {
 } from "../../domain";
 import bcrypt from "bcrypt";
 import { CredentialsModel as model } from "../models";
+import { mart_apps } from "../data";
+import { mid as mmid } from "@mart-dev/id";
 
 export class CredentialsMongo implements CredentialsRepository {
+  async generateExchangeToken(
+    mid: string,
+    mart_client_id: string
+  ): Promise<ResponseCredentials<string | null>> {
+    if (!mid || !mart_client_id) {
+      return {
+        code: 400,
+        message: "Invalid input parameters",
+      };
+    }
+
+    const app = mart_apps.find((app) => app.mart_client_id === mart_client_id);
+    if (!app) {
+      return {
+        code: 404,
+        message: "App not authorized",
+      };
+    }
+
+    try {
+      const account = await model.findOne({ mid });
+      if (!account) {
+        return {
+          code: 404,
+          message: "Account not found",
+        };
+      }
+
+      const new_token = {
+        token_exchange: {
+          expire_at: new Date(Date.now() + 5 * 60 * 1000),
+          value: mmid({
+            prefix: "token-exchange",
+            charactersSet: "numbers",
+            length: 32,
+          }),
+        },
+      };
+
+      const generated_token = await model.findOneAndUpdate({ mid }, new_token, {
+        new: true,
+      });
+
+      return {
+        code: 201,
+        message: "New exchange token was successfully generated",
+        data: generated_token?.token_exchange.value,
+      };
+    } catch (error) {
+      console.error("Error generating exchange token:", error);
+      return {
+        code: 500,
+        message: "Internal server error",
+      };
+    }
+  }
+
   async signOff(
     mid: string
   ): Promise<ResponseCredentials<CredentialsEntity | null>> {
