@@ -45,7 +45,11 @@ export class Auth {
       );
 
       if (data.code === 201 && data.data) {
-        res.setHeader("mart-exchange-token", data.data);
+        return res.status(data.code).json({
+          code: data.code,
+          message: data.message,
+          data: data.data,
+        });
       }
 
       return res.status(data.code).json({
