@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 
 interface JwtPayload {
-  imagen: string;
+  image: string;
   id: string;
   name: string;
   email: string;

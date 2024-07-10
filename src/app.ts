@@ -9,7 +9,7 @@ app.use(morgan("dev"));
 app.use(json());
 app.use(
   cors({
-    origin: ["http://localhost:3000"],
+    origin: ["http://localhost:3000", "http://localhost:3001"],
     methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
     credentials: true,
     allowedHeaders: [
@@ -27,6 +27,11 @@ app.use(
       "account_mid",
       "mart.exchange_token",
       "mart-exchange-token",
+      "mart_secret_key",
+      "mart_client_id",
+      "account_mid",
+      "scope",
+      "exchange_token",
     ],
   })
 );
