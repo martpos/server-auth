@@ -94,7 +94,11 @@ export class Auth {
       );
 
       if (data.code === 201 && data.data) {
-        res.setHeader("mart.token.mapp", data.data);
+        return res.status(data.code).json({
+          code: data.code,
+          message: data.message,
+          token: data.data,
+        });
       }
 
       return res.status(data.code).json({
