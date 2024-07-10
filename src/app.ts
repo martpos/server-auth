@@ -26,6 +26,7 @@ app.use(
       "mart_client_id",
       "account_mid",
       "mart.exchange_token",
+      "mart-exchange-token",
     ],
   })
 );
