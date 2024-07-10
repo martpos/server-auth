@@ -94,7 +94,7 @@ export class CredentialsMongo implements CredentialsRepository {
         {
           id: account.mid,
           email: account.email,
-          imagen: data.image,
+          image: data.image,
           name: data.name,
         },
         app.mart_secret_key
