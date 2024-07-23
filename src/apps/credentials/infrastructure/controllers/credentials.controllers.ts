@@ -15,7 +15,7 @@ export class Auth {
     if (auth.data) {
       res.cookie("_Secure-mart-auth.session.token", auth.data, {
         sameSite: "none",
-        secure: true,
+        secure: false,
         httpOnly: true,
       });
       res.setHeader("mart-auth.token", auth.data);
