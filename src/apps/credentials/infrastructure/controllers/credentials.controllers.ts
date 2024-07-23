@@ -125,11 +125,8 @@ export class Auth {
 
     if (session.data && session.code === 200) {
       res.cookie("_Secure-mart-auth.session.token", session.data, {
-        sameSite: "lax",
+        sameSite: "none",
         secure: false,
-        httpOnly: true,
-        maxAge: 30 * 24 * 60 * 60 * 1000,
-        priority: "high",
       });
       res.setHeader("mart-auth.token", session.data);
     }
