@@ -123,10 +123,18 @@ export class Auth {
       password: body.password,
     });
 
+    if (session.data && session.code === 200) {
+      res.cookie("_Secure-mart-auth.session.token", session.data, {
+        sameSite: "none",
+        secure: false,
+        httpOnly: true,
+      });
+      res.setHeader("mart-auth.token", session.data);
+    }
+
     return res.status(session.code).json({
       code: session.code,
       message: session.message,
-      token: session.data,
     });
   };
 
