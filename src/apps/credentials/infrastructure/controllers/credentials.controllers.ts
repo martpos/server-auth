@@ -12,20 +12,10 @@ export class Auth {
       password: body.password,
     });
 
-    if (auth.data && auth.code === 200) {
-      res.cookie("_Secure-mart-auth.session.token", auth.data, {
-        sameSite: "lax",
-        secure: false,
-        httpOnly: true,
-        maxAge: 30 * 24 * 60 * 60 * 1000,
-        priority: "high",
-      });
-      res.setHeader("mart-auth.token", auth.data);
-    }
-
     return res.status(auth.code).json({
       code: auth.code,
       message: auth.message,
+      token: auth.data,
     });
   };
 
@@ -123,18 +113,10 @@ export class Auth {
       password: body.password,
     });
 
-    if (session.data && session.code === 200) {
-      res.cookie("_Secure-mart-auth.session.token", session.data, {
-        sameSite: "none",
-        secure: false,
-        httpOnly: true,
-      });
-      res.setHeader("mart-auth.token", session.data);
-    }
-
     return res.status(session.code).json({
       code: session.code,
       message: session.message,
+      token: session.data,
     });
   };
 
