@@ -122,7 +122,6 @@ export class Auth {
       res.cookie("_Secure-mart-auth.session.token", session.data, {
         secure: false, // Asegúrate de que esto esté habilitado para producción
         sameSite: "none",
-        domain: "localhost:3000",
       });
       res.setHeader("mart-auth.token", session.data);
     }
