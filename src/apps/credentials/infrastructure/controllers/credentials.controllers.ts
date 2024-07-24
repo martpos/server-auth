@@ -12,6 +12,11 @@ export class Auth {
       password: body.password,
     });
 
+    if (auth.data && auth.code === 200) {
+      res.cookie("_Secure-mart-auth.session.token", auth.data);
+      res.setHeader("mart-auth.token", auth.data);
+    }
+
     return res.status(auth.code).json({
       code: auth.code,
       message: auth.message,
@@ -112,6 +117,11 @@ export class Auth {
       email: body.email,
       password: body.password,
     });
+
+    if (session.data && session.code === 200) {
+      res.cookie("_Secure-mart-auth.session.token", session.data);
+      res.setHeader("mart-auth.token", session.data);
+    }
 
     return res.status(session.code).json({
       code: session.code,
