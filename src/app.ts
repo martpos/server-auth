@@ -9,7 +9,7 @@ app.use(morgan("dev"));
 app.use(json());
 app.use(
   cors({
-    origin: ["http://localhost:3000", "http://localhost:3001"],
+    origin: ["http://localhost:3000", "http://localhost:3001", "https://accounts.mart.lat", "https://pos.mart.lat"],
     methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
     credentials: true,
     allowedHeaders: [
