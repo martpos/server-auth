@@ -11,6 +11,8 @@ export const VerifyJwtToken = (
 ) => {
   try {
     const token = req.header("mart-auth.token");
+    const authorizationheader = req.headers.authorization;
+    console.log(authorizationheader)
     console.log(token)
 
     if (!token || token === null) {
