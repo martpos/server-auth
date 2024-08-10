@@ -8,7 +8,7 @@ const { URL_MONGO_DB_ATLAS, DEVELOMENT } = process.env;
 
 let db =
   DEVELOMENT === "true"
-    ? "mongodb://localhost:27017/mart-mvp"
+    ? "mongodb://127.0.0.1:27017/mart-mvp"
     : URL_MONGO_DB_ATLAS!;
 
 export const ConnectionDB = async () => {

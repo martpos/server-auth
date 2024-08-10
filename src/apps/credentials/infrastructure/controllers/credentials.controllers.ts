@@ -4,6 +4,16 @@ import { CredentialsUseCases } from "../../app";
 export class Auth {
   constructor(private use: CredentialsUseCases) {}
 
+  public getCredentials = async (req: Request, res: Response) => {
+    const {auth} = req
+    const creds = await this.use.getCredentials(auth.id)
+    return res.status(creds.code).json({
+      code : creds.code,
+      message : creds.message,
+      data : creds.data
+    })
+  }
+
   public createCredentials = async (req: Request, res: Response) => {
     const { body } = req;
 

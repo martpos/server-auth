@@ -13,6 +13,7 @@ const mailer = new EmailService(transporterMailer);
 
 export class CredentialsUseCases {
   constructor(private readonly use: CredentialsRepository) {}
+  public getCredentials = async (mid : string) => await this.use.getCredentials(mid)
   public createAuth = async (data: CreateAuthInput) => {
     try {
       const value = new CredentialsValue(data);

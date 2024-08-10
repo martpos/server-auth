@@ -30,6 +30,7 @@ export interface ResponseCredentials<T = null> {
   send_email?: boolean;
 }
 
+export type UserPartialData = Pick<CredentialsEntity, "mid"| "blocked" | "email" | "last_login" | "status" >
 export type CreateAuthInput = Pick<CredentialsEntity, "email" | "password">;
 export type LogInAuthInput = Pick<CredentialsEntity, "email" | "password">;
 export type UpdatePasswordInput = Pick<CredentialsEntity, "password">;

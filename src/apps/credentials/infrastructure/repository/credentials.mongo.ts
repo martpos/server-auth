@@ -8,6 +8,7 @@ import {
   CredentialsRepository,
   LogInAuthInput,
   ResponseCredentials,
+  UserPartialData,
 } from "../../domain";
 import bcrypt from "bcrypt";
 import { CredentialsModel as model } from "../models";
@@ -16,6 +17,35 @@ import { mid as mmid } from "@mart-dev/id";
 import { getAccountService } from "../services";
 
 export class CredentialsMongo implements CredentialsRepository {
+  async getCredentials(
+    mid: string
+  ): Promise<ResponseCredentials<UserPartialData | null>> {
+    try {
+      const creds = await model.findOne(
+        { mid },
+        { mid: 1, blocked: 1, email: 1, last_login: 1, status: 1, _id: 0 }
+      );
+
+      if (!creds) {
+        return {
+          code: 404,
+          message: "Account not found",
+        };
+      }
+
+      return {
+        code: 200,
+        message: "Information returned",
+        data: creds,
+      };
+    } catch (error) {
+      return {
+        code: 500,
+        message: "",
+      };
+    }
+  }
+
   async validateExchangeToken(
     exchange_token: string,
     mart_client_id: string,

@@ -3,6 +3,9 @@ import { JwtPayload } from "../types";
 import jwt from "jsonwebtoken";
 import { CredentialsModel as model } from "../models";
 import "../../../../../types";
+import {config} from 'dotenv'
+
+config()
 
 export const VerifyJwtToken = (
   req: Request,
@@ -11,6 +14,8 @@ export const VerifyJwtToken = (
 ) => {
   try {
     const token = req.headers.authorization;
+    const secret = process.env.SECRET_KEY_TOKEN;
+
 
     if (!token || token === null) {
       return res.status(401).json({
@@ -21,7 +26,7 @@ export const VerifyJwtToken = (
 
     jwt.verify(
       token,
-      "secret",
+      secret ?? "secret",
       { algorithms: ["HS256"] },
       async (err, data) => {
         if (err) {
