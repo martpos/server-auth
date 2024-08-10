@@ -5,14 +5,14 @@ export class Auth {
   constructor(private use: CredentialsUseCases) {}
 
   public getCredentials = async (req: Request, res: Response) => {
-    const {auth} = req
-    const creds = await this.use.getCredentials(auth.id)
+    const { auth } = req;
+    const creds = await this.use.getCredentials(auth.id);
     return res.status(creds.code).json({
-      code : creds.code,
-      message : creds.message,
-      data : creds.data
-    })
-  }
+      code: creds.code,
+      message: creds.message,
+      data: creds.data,
+    });
+  };
 
   public createCredentials = async (req: Request, res: Response) => {
     const { body } = req;
@@ -23,7 +23,6 @@ export class Auth {
     });
 
     if (auth.data && auth.code === 200) {
-      res.cookie("_Secure-mart-auth.session.token", auth.data);
       res.setHeader("mart-auth.token", auth.data);
     }
 
