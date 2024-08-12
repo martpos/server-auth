@@ -11,7 +11,7 @@ export class EmailService {
 
   async sendEmail(options: Mail.Options) {
     const mailOptions: Mail.Options = {
-      from: "no-reply@mart.lat",
+      from: '"Mart" <no-reply@mart.lat>',
       to: options.to,
       subject: options.subject,
       text: options.text,
