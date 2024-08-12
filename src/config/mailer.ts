@@ -4,8 +4,8 @@ const config = {
   host: "smtp.gmail.com",
   port: 587,
   auth: {
-    user: "jeffersonlopezmendoza343@gmail.com",
-    pass: "icvy znjg tqaa imuc",
+    user: "no-reply@mart.lat",
+    pass: "xtiz tljx bgln uhgl",
   },
 };
 
