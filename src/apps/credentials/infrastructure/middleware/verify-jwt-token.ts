@@ -39,7 +39,7 @@ export const VerifyJwtToken = (
           const jwtData = data as JwtPayload;
           const accoundFound = await model.findOne({ mid: jwtData.id });
 
-          if (accoundFound && accoundFound.current_token !== null) {
+          if (accoundFound && accoundFound.current_token === null) {
             return res.status(403).json({
               code: 403,
               message: "Session has expired",
