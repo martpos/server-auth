@@ -3,9 +3,9 @@ import { JwtPayload } from "../types";
 import jwt from "jsonwebtoken";
 import { CredentialsModel as model } from "../models";
 import "../../../../../types";
-import {config} from 'dotenv'
+import { config } from "dotenv";
 
-config()
+config();
 
 export const VerifyJwtToken = (
   req: Request,
@@ -15,7 +15,6 @@ export const VerifyJwtToken = (
   try {
     const token = req.headers.authorization;
     const secret = process.env.SECRET_KEY_TOKEN;
-
 
     if (!token || token === null) {
       return res.status(401).json({
@@ -40,11 +39,7 @@ export const VerifyJwtToken = (
           const jwtData = data as JwtPayload;
           const accoundFound = await model.findOne({ mid: jwtData.id });
 
-          if (
-            accoundFound &&
-            accoundFound.current_token !== token &&
-            accoundFound.current_token !== null
-          ) {
+          if (accoundFound && accoundFound.current_token !== null) {
             return res.status(403).json({
               code: 403,
               message: "Session has expired",
