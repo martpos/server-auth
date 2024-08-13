@@ -1,25 +1,22 @@
+import { mid as mmid } from "@mart-dev/id";
+import bcrypt from "bcrypt";
 import {
   CreateAccessToken,
   CreateAccessTokenForMapps,
 } from "../../../../utils";
 import {
-  CredentialsEntity,
   CreateAuthInput,
+  CredentialsEntity,
   CredentialsRepository,
   LogInAuthInput,
   ResponseCredentials,
-  UserPartialData,
 } from "../../domain";
-import bcrypt from "bcrypt";
-import { CredentialsModel as model } from "../models";
 import { mart_apps } from "../data";
-import { mid as mmid } from "@mart-dev/id";
+import { CredentialsModel as model } from "../models";
 import { getAccountService } from "../services";
 
 export class CredentialsMongo implements CredentialsRepository {
-  async getCredentials(
-    mid: string
-  ): Promise<ResponseCredentials<UserPartialData | null>> {
+  async getCredentials(mid: string): Promise<ResponseCredentials<any | null>> {
     try {
       const creds = await model.findOne(
         { mid },
@@ -33,10 +30,20 @@ export class CredentialsMongo implements CredentialsRepository {
         };
       }
 
+      const token = await CreateAccessToken({
+        id: creds.mid,
+        email: creds.email,
+        status: creds.status as any,
+        blocked: creds.blocked,
+      });
+
       return {
         code: 200,
         message: "Information returned",
-        data: creds,
+        data: {
+          account: creds,
+          token,
+        },
       };
     } catch (error) {
       return {

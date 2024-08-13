@@ -15,7 +15,7 @@ export interface CredentialsRepository {
     code: number
   ): Promise<ResponseCredentials<CredentialsEntity | null>>;
   logIn(data: LogInAuthInput): Promise<ResponseCredentials<string | null>>;
-  getCredentials(mid : string): Promise<ResponseCredentials<UserPartialData | null>>
+  getCredentials(mid: string): Promise<ResponseCredentials<any | null>>;
   restorePassword(mid: string, code: number, password: string): Promise<any>;
   resendVerificationCode(
     mid: string,
